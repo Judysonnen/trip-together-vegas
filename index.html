@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f5f6f8"><title>Vegas & Arizona | Trip Together</title><script src="./config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f6f1"><title>Vegas & Arizona | Trip Together</title><script src="./config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><style>
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202e;background:#f5f6f8;font-size:16px;line-height:1.5;--line:#dce0e7;--blue:#164eaa;--muted:#4d5869;--paper:#fff}
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#222922;background:#f7f6f1;font-size:16px;line-height:1.5;--line:#d9d9cb;--blue:#264a3d;--muted:#53584d;--paper:#fffdf8;--accent:#a14e37}
 *{box-sizing:border-box}
 body{margin:0}
 button,input,textarea,select{font:inherit}
@@ -9,20 +9,20 @@ button{cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
 a{color:var(--blue)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #628be0;outline-offset:2px}
-.shell{width:min(100%,800px);margin:0 auto;padding:0 24px max(40px,env(safe-area-inset-bottom))}
-.trip-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:30px 0 20px;border-bottom:1px solid var(--line)}
-.trip-header h1,.setup h1{margin:0;font-size:clamp(1.6rem,5vw,2.35rem);line-height:1.12;font-weight:740;letter-spacing:-.035em}
-.trip-dates{font-size:.875rem;color:var(--muted);margin:0 0 5px}
-.views{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:16px}
-.views button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:650;padding:11px 2px 9px;min-height:44px}
-.views button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.day{background:var(--paper);border:1px solid var(--line);color:#263142;padding:7px 1px;border-radius:6px;min-height:51px}
+.shell{width:min(100%,750px);margin:0 auto;padding:0 clamp(16px,5vw,38px) max(40px,env(safe-area-inset-bottom))}
+.trip-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:32px 0 18px;border-bottom:1px solid var(--line)}
+.trip-header h1,.setup h1{margin:0;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.02;font-weight:600;letter-spacing:-.06em}
+.trip-dates{font-size:.875rem;color:var(--muted);margin:0 0 9px;font-variant-numeric:tabular-nums}
+.views{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:17px}
+.views button{border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-weight:650;padding:11px 2px 9px;min-height:44px}
+.views button[aria-pressed=true]{border-color:var(--accent);color:#202a22}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper)}
+.day{background:transparent;border:0;border-right:1px solid var(--line);color:inherit;padding:7px 2px;min-height:50px}.day:last-child{border-right:0}.day:focus-visible{outline-offset:-4px}
 .day span,.day b{display:block;font-size:.875rem}
-.day[aria-pressed=true]{background:#172b4c;border-color:#172b4c;color:#fff}
+.day[aria-pressed=true]{background:var(--blue);color:white}.day[aria-pressed=true] span{color:#e0e9e1}
 .topbar,.row,.event-heading,.actions,.ticket-access,.modal-head,.fileline{display:flex;align-items:center;gap:8px}
 .topbar,.between,.modal-head,.fileline{justify-content:space-between}
-.topbar{margin:18px 0 8px}
+.topbar{margin:20px 0 7px}.topbar h2{font-size:1rem}.topbar .btn{min-height:36px;font-weight:650}
 h2{font-size:1.2rem;margin:0}
 h3{font-size:1.05rem;margin:0;font-weight:690;overflow-wrap:anywhere}
 .event-heading,.actions,.ticket-access{flex-wrap:wrap}
@@ -30,17 +30,14 @@ h3{font-size:1.05rem;margin:0;font-weight:690;overflow-wrap:anywhere}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:40px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--blue);font-size:.875rem;font-weight:650;text-decoration:none;padding:6px 10px;overflow-wrap:anywhere}
 .btn.secondary,.btn.light{background:#fff;color:#263142}
 .btn.utility{border-color:transparent;background:transparent;color:#3b4d66;padding-inline:8px}
-.btn.primary,.ticket-button{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.ticket-button{background:#dce8dd;color:#193d2e;border-color:#dce8dd}.route-button{background:transparent;color:#373f37;border-color:var(--line)}
 .btn.danger{color:#8b262a}
-.schedule-row{border:1px solid var(--line);border-bottom:0;background:var(--paper);padding:14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px}
-.schedule-row:nth-child(2){border-radius:8px 8px 0 0}
-.schedule-row:last-of-type{border-bottom:1px solid var(--line);border-radius:0 0 8px 8px}
-.schedule-row:nth-child(2):last-of-type{border-radius:8px}
-.time{font-variant-numeric:tabular-nums;font-weight:700;line-height:1.3;padding-top:3px}
+.schedule-row{border-top:1px solid var(--line);padding:13px 0 14px;display:grid;grid-template-columns:53px minmax(0,1fr) 44px;column-gap:12px;align-items:start}.schedule-row:last-of-type{border-bottom:1px solid var(--line)}.event-main{min-width:0;padding-top:2px}.row-menu{width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#414941;font-weight:800;display:grid;place-items:center;font-size:1.25rem;line-height:1;padding:0;justify-self:end}.row-menu:hover,.row-menu:focus-visible{background:#eaeae0}.schedule-row .row-menu{grid-column:3;margin-top:-8px}.extra-ticket .row-menu{margin-left:auto}
+.time{font-variant-numeric:tabular-nums;font-weight:700;line-height:1.3;padding-top:4px;color:#324136;font-size:.94rem}
 .time span{display:block;color:var(--muted);font-size:.875rem;font-weight:500;margin-top:4px}
 .event-place,.muted,.ticket-note{font-size:.875rem;line-height:1.5;margin:4px 0;color:var(--muted)}
 .event-place{color:#263142}
-.actions{margin-top:7px}
+.actions{margin-top:7px}.schedule-row .actions{gap:6px}.schedule-row .actions .btn{min-height:34px;padding-inline:9px}.event-place{overflow-wrap:anywhere}
 .ticket-access{margin-top:8px}
 .ticket-note{margin:5px 0 0}
 .pill{background:#eceff3;color:#344154;border-radius:4px;font-size:.8rem;font-weight:650;padding:1px 5px;white-space:nowrap}
@@ -50,9 +47,9 @@ h3{font-size:1.05rem;margin:0;font-weight:690;overflow-wrap:anywhere}
 .small,.caption{font-size:.875rem;color:var(--muted)}
 .setup{max-width:470px;margin:6vh auto}
 .setup .card{margin-top:20px}
-.modal{width:min(calc(100% - 20px),510px);max-height:92dvh;border:1px solid var(--line);border-radius:10px;padding:18px;color:inherit}
-.modal::backdrop{background:#182339a0}
-.modal-head{margin-bottom:12px}
+.modal{width:min(calc(100% - 24px),510px);max-height:92dvh;border:1px solid var(--line);border-radius:13px;padding:17px;color:inherit;background:var(--paper)}
+.modal::backdrop{background:#25332985}
+.modal-head{margin-bottom:12px}.option-list{display:grid;border:1px solid var(--line);border-radius:8px;overflow:hidden}.option-list button{border:0;border-bottom:1px solid var(--line);background:white;color:inherit;padding:10px 12px;text-align:left;min-height:46px}.option-list button:last-child{border-bottom:0}.option-list button:hover,.option-list button:focus-visible{background:#e9eee5}.pass-title{font-size:.9rem;color:var(--muted);margin:0 0 13px}.pass-app{font-size:1.2rem;font-weight:700;margin:0}.pass-app + p{margin:5px 0 14px}
 .fields{display:grid;gap:11px}
 .fields label{display:grid;gap:4px;color:#273345;font-size:.875rem}
 .fields input:not([type=checkbox]),.fields textarea,.fields select{width:100%;border:1px solid #aeb7c5;border-radius:5px;padding:7px;min-height:42px;background:white;color:inherit;font-size:1rem}
@@ -60,7 +57,7 @@ h3{font-size:1.05rem;margin:0;font-weight:690;overflow-wrap:anywhere}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fileline{border-top:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}
 .preview{max-width:100%;height:auto}
-.toast{display:none;position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1500;background:#172b4c;color:white;border-radius:6px;padding:9px 14px;max-width:90%;font-size:.875rem}
+.toast{display:none;position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1500;background:#264a3d;color:white;border-radius:6px;padding:9px 14px;max-width:90%;font-size:.875rem}
 #daily-map{width:100%;height:clamp(290px,52vh,510px);border:1px solid #bfc8d5;border-radius:8px;background:#e4e9ee;overflow:hidden}
 .map-empty{padding:12px}
 .map-pin{display:grid;place-items:center;border:2px solid #fff;background:#174da5;color:white;border-radius:50%;font:bold .875rem system-ui;box-shadow:0 1px 5px #142d5566}
@@ -74,7 +71,11 @@ h3{font-size:1.05rem;margin:0;font-weight:690;overflow-wrap:anywhere}
 .stop-number{display:grid;place-items:center;background:#e5edfc;color:#164eaa;border-radius:50%;width:26px;height:26px;flex:none;font-size:.875rem;font-weight:700}
 .on-hold .stop-number{background:#edf0f3;color:#4d5662}
 .leaflet-popup-content p{margin:6px 0}
-@media(max-width:520px){.shell{padding-inline:12px}.trip-header{padding-top:18px}.schedule-row{padding:11px 8px;gap:7px;grid-template-columns:45px minmax(0,1fr)}.actions,.ticket-access{gap:4px}.btn{min-height:44px}.trip-header .btn{flex:none}.event-heading h3{line-height:1.3}}
+@media(max-width:520px){.trip-header{padding-top:26px}.schedule-row{column-gap:7px;grid-template-columns:43px minmax(0,1fr) 37px}.schedule-row .row-menu{width:44px;margin-right:-5px}.btn{min-height:44px}.schedule-row .actions .btn{min-height:44px}.trip-header .btn{flex:none}.event-heading h3{line-height:1.3}.modal{margin:auto auto max(8px,env(safe-area-inset-bottom));border-radius:14px}.time span{margin-top:3px}}
+.event-location{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;color:var(--muted);font-size:.875rem;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}
+.event-location:hover .location-action{text-decoration:underline}
+.location-action{flex:none;color:var(--blue);font-weight:650;font-size:.875rem}
+.event-location + .muted{margin-top:-1px}
 </style></head><body><main class="shell" id="app"></main><dialog id="modal" class="modal"><div class="modal-body" id="modalbody"></div></dialog><div id="toast" class="toast" role="status"></div><script>
 const $=id=>document.getElementById(id);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const E=escapeHtml;const D=['2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07'];const days=['Thu','Fri','Sat','Sun','Mon'];const hotel=['Las Vegas','Las Vegas','Las Vegas','Arizona','Arizona'];
 const seed=[];
@@ -107,41 +108,65 @@ function linkedTicket(activity) {
       row.payload.title === (legacyTicketTitles[activity.payload.title] || activity.payload.title)) ?? null;
 }
 
-function ticketActions(ticket) {
-  const { files = [], url, source } = ticket.payload;
-  return `
-    ${files.map((file, index) => `<button class="btn ticket-button" data-action="file" data-id="${E(ticket.id)}" data-index="${index}">
-      ${files.length === 1 ? '打开门票' : '打开 ' + E(file.name)}
-    </button>`).join('')}
-    ${external(url, source ? '打开 ' + source : '打开票据链接', 'ticket-button')}
-    <button class="btn utility" data-action="manage-ticket" data-id="${E(ticket.id)}">管理票据</button>
-  `;
+const mobilePassProviders = new Map([
+  ['ticketmaster', {name:'Ticketmaster', steps:'在 App 里点 My Tickets，找到这场演出。', appStore:'https://apps.apple.com/us/app/ticketmaster-buy-sell-tickets/id500003565'}],
+  ['axs mobile id', {name:'AXS', steps:'在 App 的 My Events 选择这场活动，出示动态票码。', appStore:'https://apps.apple.com/us/app/axs-tickets/id679805463'}],
+  ['tao group rewards', {name:'Tao Group Rewards', steps:'在 App 内查看这场活动的入场凭证。', appStore:'https://apps.apple.com/us/app/tao-group-hospitality-rewards/id1537602625'}],
+  ['alaska hawaiian', {name:'Alaska Hawaiian', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/alaska-hawaiian/id356143077'}],
+  ['fly delta', {name:'Fly Delta', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/fly-delta/id388491656'}]
+]);
+
+function mobilePassProvider(ticket) {
+  return mobilePassProviders.get(ticket.payload.source?.trim().toLowerCase());
+}
+
+function ticketAction(ticket) {
+  const {files = [], url, status} = ticket.payload;
+  const id = E(ticket.id);
+  if (files.length === 1) {
+    return `<button class="btn ticket-button" data-action="file" data-id="${id}" data-index="0">打开门票</button>`;
+  }
+  if (files.length > 1) {
+    return `<button class="btn ticket-button" data-action="ticket-access" data-id="${id}">查看门票</button>`;
+  }
+  if (mobilePassProvider(ticket)) {
+    return `<button class="btn ticket-button" data-action="ticket-access" data-id="${id}">取票说明</button>`;
+  }
+  return external(url, status === 'todo' ? '预订信息' : '票据网页', 'ticket-button');
+}
+
+function rowMenu(row, action = 'row-menu') {
+  return `<button class="row-menu" data-action="${action}" data-id="${E(row.id)}"
+    aria-label="${E(row.payload.title)}的更多选项" aria-haspopup="dialog"><span aria-hidden="true">···</span></button>`;
+}
+
+function eventLocation(place) {
+  return `<a class="event-location" href="${E(mapUrl(place))}" target="_blank" rel="noopener noreferrer">
+    <span>${E(place)}</span><span class="location-action">导航</span></a>`;
 }
 
 function eventCard(row) {
   const p = row.payload;
   const ticket = linkedTicket(row);
   const state = ticket?.payload.status ?? p.status;
+  const access = ticket ? ticketAction(ticket) : '';
   return `<article class="schedule-row" id="activity-${E(row.id)}">
     <div class="time"><time>${E(p.time || '—')}</time>${p.end ? `<span>${E(p.end)}</span>` : ''}</div>
     <div class="event-main">
       <div class="event-heading"><h3>${E(p.title)}</h3>${status(state)}${p.optional ? '<span class="pill optional">可选</span>' : ''}</div>
-      ${p.place ? `<p class="event-place">${E(p.place)}</p>` : ''}
+      ${p.place ? eventLocation(p.place) : ''}
       ${p.transport ? `<p class="muted">${E(p.transport)}</p>` : ''}
       ${p.notes ? `<p class="muted">${E(p.notes)}</p>` : ''}
-      <div class="actions">
-        ${ticket ? ticketActions(ticket) : ''}
-        ${p.place ? external(mapUrl(p.place), '导航') : ''}
-        <button class="btn utility" data-action="edit" data-id="${E(row.id)}">编辑</button>
-      </div>
+      ${access ? `<div class="actions">${access}</div>` : ''}
     </div>
+    ${rowMenu(row)}
   </article>`;
 }
 
 function extraTicket(row) {
-  return `<article class="card"><div class="event-heading"><h3>${E(row.payload.title)}</h3>${status(row.payload.status)}</div>
+  return `<article class="card extra-ticket"><div class="event-heading"><h3>${E(row.payload.title)}</h3>${status(row.payload.status)}${rowMenu(row,'manage-ticket')}</div>
     ${row.payload.notes ? `<p class="muted">${E(row.payload.notes)}</p>` : ''}
-    <div class="actions">${ticketActions(row)}</div></article>`;
+    <div class="actions">${ticketAction(row)}</div></article>`;
 }
 
 function orderedActivities() {
@@ -180,6 +205,31 @@ function manageTicket(row) {
     </div>
     ${files.map((file,index) => `<div class="fileline"><span>${E(file.name)}</span>
       <button class="btn utility" data-action="removefile" data-id="${E(row.id)}" data-index="${index}">移除</button></div>`).join('')}`);
+}
+
+function showRowMenu(row) {
+  const ticket = linkedTicket(row);
+  modal(`<div class="modal-head"><h2>${E(row.payload.title)}</h2><button class="btn utility" data-action="close">关闭</button></div>
+    <div class="option-list">
+      <button data-action="edit" data-id="${E(row.id)}">编辑行程</button>
+      ${ticket
+        ? `<button data-action="manage-ticket" data-id="${E(ticket.id)}">管理票据</button>`
+        : `<button data-action="ticketfor" data-id="${E(row.id)}">添加票据</button>`}
+    </div>`);
+}
+
+function showTicketAccess(ticket) {
+  const {files = [], url} = ticket.payload;
+  const provider = mobilePassProvider(ticket);
+  const title = files.length ? '门票' : '取票说明';
+  modal(`<div class="modal-head"><h2>${title}</h2><button class="btn utility" data-action="close">关闭</button></div>
+    <p class="pass-title">${E(ticket.payload.title)}</p>
+    ${files.length ? `<div class="option-list">${files.map((file,index) =>
+      `<button data-action="file" data-id="${E(ticket.id)}" data-index="${index}">${E(file.name)}</button>`).join('')}</div>` : ''}
+    ${provider ? `<p class="pass-app">${E(provider.name)}</p><p>${E(provider.steps)}</p>
+      <div class="actions">${external(provider.appStore,'前往 App Store','primary')}${external(url,'官方网页','secondary')}</div>
+      <p class="small">iPhone 已安装时，可在 App Store 里点「打开」。</p>` : ''}
+  `);
 }
 
 let tripMap = null;
@@ -384,6 +434,8 @@ function idFor(r){return items.find(x=>x.id===r)}document.addEventListener('clic
     form.elements.namedItem(key).value = r.payload[key] || '';
   }
 }else if(a==='manage-ticket')manageTicket(r);
+else if(a==='row-menu')showRowMenu(r);
+else if(a==='ticket-access')showTicketAccess(r);
 else if(a==='show-pin')focusPin(b.dataset.id);
 else if(a==='fit-map')showWholeDay();
 else if(a==='upload')await upload(r);else if(a==='file')await openFile(r,i);else if(a==='removefile'&&confirm('移除这个附件？')){let f=r.payload.files[i];let p={...r.payload,files:r.payload.files.filter((_,j)=>j!==i)};await put('ticket',p,r.id);await client.storage.from('trip-tickets').remove([f.path]);manageTicket(idFor(r.id));toast('已移除')}}catch(e){toast(e.message||String(e))}});
