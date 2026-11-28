@@ -111,11 +111,11 @@ function linkedTicket(activity) {
 }
 
 const mobilePassProviders = new Map([
-  ['ticketmaster', {name:'Ticketmaster', shortcut:'Trip Together Ticketmaster', steps:'在 App 里点 My Tickets，找到这场演出。', appStore:'https://apps.apple.com/us/app/ticketmaster-buy-sell-tickets/id500003565'}],
-  ['axs mobile id', {name:'AXS', shortcut:'Trip Together AXS', steps:'在 App 的 My Events 选择这场活动，出示动态票码。', appStore:'https://apps.apple.com/us/app/axs-tickets/id679805463'}],
-  ['tao group rewards', {name:'Tao Group Rewards', shortcut:'Trip Together Tao Rewards', steps:'在 App 内查看这场活动的入场凭证。', appStore:'https://apps.apple.com/us/app/tao-group-hospitality-rewards/id1537602625'}],
-  ['alaska hawaiian', {name:'Alaska Hawaiian', shortcut:'Trip Together Alaska', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/alaska-hawaiian/id356143077'}],
-  ['fly delta', {name:'Fly Delta', shortcut:'Trip Together Delta', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/fly-delta/id388491656'}]
+  ['ticketmaster', {name:'Ticketmaster', shortcut:'Trip Together Ticketmaster', icloudLink:'https://www.icloud.com/shortcuts/d6430171764847349fb1f72e6943a942', steps:'在 App 里点 My Tickets，找到这场演出。', appStore:'https://apps.apple.com/us/app/ticketmaster-buy-sell-tickets/id500003565'}],
+  ['axs mobile id', {name:'AXS', shortcut:'Trip Together AXS', icloudLink:'https://www.icloud.com/shortcuts/fbed654d1f7c4db29a6e8aecf679809d', steps:'在 App 的 My Events 选择这场活动，出示动态票码。', appStore:'https://apps.apple.com/us/app/axs-tickets/id679805463'}],
+  ['tao group rewards', {name:'Tao Group Rewards', shortcut:'Trip Together Tao Rewards', icloudLink:'https://www.icloud.com/shortcuts/7f84f16201b84ae09a68830fce2028c5', steps:'在 App 内查看这场活动的入场凭证。', appStore:'https://apps.apple.com/us/app/tao-group-hospitality-rewards/id1537602625'}],
+  ['alaska hawaiian', {name:'Alaska Hawaiian', shortcut:'Trip Together Alaska', icloudLink:'https://www.icloud.com/shortcuts/ce05bc54249640dbaf275bc8adceff92', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/alaska-hawaiian/id356143077'}],
+  ['fly delta', {name:'Fly Delta', shortcut:'Trip Together Delta', icloudLink:'https://www.icloud.com/shortcuts/7eb1ec52d364430fb0c646de18a49868', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/fly-delta/id388491656'}]
 ]);
 
 function mobilePassProvider(ticket) {
@@ -259,17 +259,16 @@ function showTicketAccess(ticket) {
 
 function shortcutSetup(ticket, provider, url) {
   const id = E(ticket.id);
-  const name = provider.shortcut + '.shortcut';
-  const file = './shortcuts/' + encodeURIComponent(name);
   const ready = hasShortcut(provider);
   return `<p class="pass-app">${E(provider.name)}</p><p>${E(provider.steps)}</p>
     ${ready ? `<div class="actions">${openAppLink(provider)}
+      ${external(provider.icloudLink,'从 iCloud 添加快捷指令','secondary')}
       <button class="btn utility" data-action="disable-shortcut" data-id="${id}">重新设置</button></div>`
     : `<ol class="shortcut-steps">
-      <li>在 iPhone 上下载，打开下载的文件，然后点「添加快捷指令」。</li>
+      <li>打开 iCloud 链接，在 Apple 页面点「获取快捷指令」，然后添加。</li>
       <li>回到这里点「我已添加」。请保留快捷指令名称 <strong>${E(provider.shortcut)}</strong>。</li>
     </ol><div class="actions">
-      <a class="btn primary" href="${E(file)}" download="${E(name)}">下载快捷指令</a>
+      ${external(provider.icloudLink,'从 iCloud 添加快捷指令','primary')}
       <button class="btn secondary" data-action="enable-shortcut" data-id="${id}">我已添加</button>
     </div>`}
     <p class="small">快捷指令会打开已安装的 App。首次运行时，iPhone 可能会询问是否允许打开。</p>
