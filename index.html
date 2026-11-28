@@ -1,13 +1,343 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f4ed"><title>Vegas & Arizona | Trip Together</title><script src="./config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><style>
-*{box-sizing:border-box}body{margin:0;background:#f8f4ed;color:#262c29;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;border:0;color:inherit}a{color:#276957;text-decoration:none}button:disabled{opacity:.5;cursor:wait}.shell{max-width:760px;margin:auto;padding:0 18px 115px}.hero{padding:24px 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.eyebrow{font-size:11px;letter-spacing:2px;color:#80786a;text-transform:uppercase;font-weight:700}h1{font-size:29px;line-height:1.1;margin:6px 0;letter-spacing:-1.2px}h2{font-size:19px;margin:12px 0}h3{font-size:16px;margin:0}.small{font-size:12px;color:#777c71}.pill{padding:5px 9px;border-radius:999px;background:#ede9df;font-size:11px;white-space:nowrap}.good{color:#2c745b;background:#e1eee3}.wait{color:#925a1d;background:#f7e7ce}.hold{color:#626369;background:#ebe9e7}.days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}.day{padding:9px 0;background:#fffdf8;border:1px solid #e8e2d7;border-radius:14px;display:grid;gap:2px;text-align:center}.day.active{background:#245c4e;color:white;border-color:#245c4e}.day b{font-size:16px}.day span{font-size:11px}.day.active span{color:#e6efe6}.card{background:#fffdf9;border:1px solid #e8e2d8;border-radius:17px;padding:14px;margin:9px 0;box-shadow:0 2px 7px #392a1606}.event{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start}.time{font-weight:700;font-variant-numeric:tabular-nums;font-size:13px;color:#2c6b56;padding-top:2px}.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.muted{color:#777c71;font-size:13px;margin-top:4px;white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{background:#e8efe8;border-radius:11px;padding:8px 12px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:4px}.btn.primary{background:#245c4e;color:white}.btn.light{background:#f1eee6}.btn.danger{color:#9e362d;background:#f8e8e2}.btn.icon{padding:7px 10px}.nav{position:fixed;z-index:3;bottom:0;left:0;right:0;background:#fffdf9f5;border-top:1px solid #e7e0d5;backdrop-filter:blur(12px);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px}.nav button{background:transparent;border-radius:13px;padding:8px 15px;min-width:65px;font-size:12px;color:#777;display:grid;gap:2px}.nav button b{font-size:19px}.nav button.active{color:#245c4e;background:#e7efe6;font-weight:700}.topbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}.add{position:fixed;bottom:90px;right:max(18px,calc((100vw - 760px)/2 + 18px));border-radius:50%;height:54px;width:54px;color:#fff;background:#245c4e;font-size:29px;box-shadow:0 4px 15px #245c4e55;z-index:2}.section{margin:19px 0 6px;font-size:12px;letter-spacing:1px;color:#827969;font-weight:700}.notice{background:#fff5df;padding:10px 13px;border-radius:12px;color:#735b31;font-size:13px;margin:12px 0}.empty{padding:30px 10px;text-align:center;color:#817c72}.modal{border:none;border-radius:19px;padding:0;background:#fffdf9;width:min(95vw,540px);max-height:90dvh;color:#262c29}.modal::backdrop{background:#20252180}.modal-body{padding:18px;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.fields{display:grid;gap:11px}.fields label{display:grid;gap:4px;font-size:12px;font-weight:650;color:#6c7269}.fields input,.fields select,.fields textarea{width:100%;border:1px solid #ddd9d0;border-radius:10px;background:white;padding:10px;color:#262c29}.fields textarea{resize:vertical;min-height:70px}.fields .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.preview{width:100%;max-height:58vh;object-fit:contain;border-radius:10px;background:#efede8}.toast{position:fixed;z-index:10;bottom:150px;left:50%;transform:translateX(-50%);background:#263b32;color:#fff;border-radius:12px;padding:11px 15px;max-width:90vw;box-shadow:0 3px 12px #0002;font-size:13px;display:none}.setup{max-width:480px;margin:35px auto}.status{display:inline-flex;align-items:center;gap:4px}.dot{height:7px;width:7px;background:#4a9872;border-radius:100%;display:inline-block}.ticket-title{font-size:18px}.fileline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #ede9e1}.fileline span{overflow-wrap:anywhere;min-width:0}.caption{font-size:11px;color:#777c71}.food{display:flex;flex-direction:column;gap:4px}.banner{padding:11px 13px;border-radius:13px;background:#e8eee6;color:#3e654f;font-size:13px;margin-bottom:8px}button:focus-visible,a:focus-visible{outline:2px solid #b57240;outline-offset:3px}@media(max-width:380px){.shell{padding-left:12px;padding-right:12px}.event{grid-template-columns:61px 1fr;gap:7px}.nav button{padding:8px 10px}h1{font-size:25px}}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f5f6f8"><title>Vegas & Arizona | Trip Together</title><script src="./config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202e;background:#f5f6f8;font-size:16px;line-height:1.5;--line:#dce0e7;--blue:#164eaa;--muted:#4d5869;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+a{color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #628be0;outline-offset:2px}
+.shell{width:min(100%,800px);margin:0 auto;padding:0 24px max(40px,env(safe-area-inset-bottom))}
+.trip-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:30px 0 20px;border-bottom:1px solid var(--line)}
+.trip-header h1,.setup h1{margin:0;font-size:clamp(1.6rem,5vw,2.35rem);line-height:1.12;font-weight:740;letter-spacing:-.035em}
+.trip-dates{font-size:.875rem;color:var(--muted);margin:0 0 5px}
+.views{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.views button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:650;padding:11px 2px 9px;min-height:44px}
+.views button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.day{background:var(--paper);border:1px solid var(--line);color:#263142;padding:7px 1px;border-radius:6px;min-height:51px}
+.day span,.day b{display:block;font-size:.875rem}
+.day[aria-pressed=true]{background:#172b4c;border-color:#172b4c;color:#fff}
+.topbar,.row,.event-heading,.actions,.ticket-access,.modal-head,.fileline{display:flex;align-items:center;gap:8px}
+.topbar,.between,.modal-head,.fileline{justify-content:space-between}
+.topbar{margin:18px 0 8px}
+h2{font-size:1.2rem;margin:0}
+h3{font-size:1.05rem;margin:0;font-weight:690;overflow-wrap:anywhere}
+.event-heading,.actions,.ticket-access{flex-wrap:wrap}
+.event-heading{column-gap:8px;row-gap:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:40px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--blue);font-size:.875rem;font-weight:650;text-decoration:none;padding:6px 10px;overflow-wrap:anywhere}
+.btn.secondary,.btn.light{background:#fff;color:#263142}
+.btn.utility{border-color:transparent;background:transparent;color:#3b4d66;padding-inline:8px}
+.btn.primary,.ticket-button{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{color:#8b262a}
+.schedule-row{border:1px solid var(--line);border-bottom:0;background:var(--paper);padding:14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px}
+.schedule-row:nth-child(2){border-radius:8px 8px 0 0}
+.schedule-row:last-of-type{border-bottom:1px solid var(--line);border-radius:0 0 8px 8px}
+.schedule-row:nth-child(2):last-of-type{border-radius:8px}
+.time{font-variant-numeric:tabular-nums;font-weight:700;line-height:1.3;padding-top:3px}
+.time span{display:block;color:var(--muted);font-size:.875rem;font-weight:500;margin-top:4px}
+.event-place,.muted,.ticket-note{font-size:.875rem;line-height:1.5;margin:4px 0;color:var(--muted)}
+.event-place{color:#263142}
+.actions{margin-top:7px}
+.ticket-access{margin-top:8px}
+.ticket-note{margin:5px 0 0}
+.pill{background:#eceff3;color:#344154;border-radius:4px;font-size:.8rem;font-weight:650;padding:1px 5px;white-space:nowrap}
+.pill.good{background:#e4f2e8;color:#21522c}.pill.wait{background:#fff0d9;color:#633e09}.pill.hold,.pill.optional{background:#eceff3;color:#3e4a5b}
+.card,.empty{margin:8px 0;padding:14px;border:1px solid var(--line);background:var(--paper);border-radius:8px}
+.section{margin:17px 0 6px}
+.small,.caption{font-size:.875rem;color:var(--muted)}
+.setup{max-width:470px;margin:6vh auto}
+.setup .card{margin-top:20px}
+.modal{width:min(calc(100% - 20px),510px);max-height:92dvh;border:1px solid var(--line);border-radius:10px;padding:18px;color:inherit}
+.modal::backdrop{background:#182339a0}
+.modal-head{margin-bottom:12px}
+.fields{display:grid;gap:11px}
+.fields label{display:grid;gap:4px;color:#273345;font-size:.875rem}
+.fields input:not([type=checkbox]),.fields textarea,.fields select{width:100%;border:1px solid #aeb7c5;border-radius:5px;padding:7px;min-height:42px;background:white;color:inherit;font-size:1rem}
+.fields textarea{min-height:74px;resize:vertical}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fileline{border-top:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}
+.preview{max-width:100%;height:auto}
+.toast{display:none;position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1500;background:#172b4c;color:white;border-radius:6px;padding:9px 14px;max-width:90%;font-size:.875rem}
+#daily-map{width:100%;height:clamp(290px,52vh,510px);border:1px solid #bfc8d5;border-radius:8px;background:#e4e9ee;overflow:hidden}
+.map-empty{padding:12px}
+.map-pin{display:grid;place-items:center;border:2px solid #fff;background:#174da5;color:white;border-radius:50%;font:bold .875rem system-ui;box-shadow:0 1px 5px #142d5566}
+.map-pin.hold-pin{background:#687384}
+.map-help{font-size:.875rem;color:var(--muted);margin:8px 0}
+.stop-list{padding:0;margin:0;list-style:none;border:1px solid var(--line);border-radius:8px;background:white}
+.stop-list li{display:flex;align-items:center;gap:8px;padding:0 9px;border-bottom:1px solid var(--line)}
+.stop-list li:last-child{border-bottom:0}
+.stop-button{display:flex;align-items:center;gap:9px;flex:1;text-align:left;background:none;border:0;padding:8px 0;min-height:49px;color:inherit}
+.stop-button small{display:block;color:var(--muted);font-size:.875rem}
+.stop-number{display:grid;place-items:center;background:#e5edfc;color:#164eaa;border-radius:50%;width:26px;height:26px;flex:none;font-size:.875rem;font-weight:700}
+.on-hold .stop-number{background:#edf0f3;color:#4d5662}
+.leaflet-popup-content p{margin:6px 0}
+@media(max-width:520px){.shell{padding-inline:12px}.trip-header{padding-top:18px}.schedule-row{padding:11px 8px;gap:7px;grid-template-columns:45px minmax(0,1fr)}.actions,.ticket-access{gap:4px}.btn{min-height:44px}.trip-header .btn{flex:none}.event-heading h3{line-height:1.3}}
 </style></head><body><main class="shell" id="app"></main><dialog id="modal" class="modal"><div class="modal-body" id="modalbody"></div></dialog><div id="toast" class="toast" role="status"></div><script>
 const $=id=>document.getElementById(id);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const E=escapeHtml;const D=['2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07'];const days=['Thu','Fri','Sat','Sun','Mon'];const hotel=['Las Vegas','Las Vegas','Las Vegas','Arizona','Arizona'];
 const seed=[];
-let client=null,space=null,items=[],activeDay=0,tab='activity',preview=false,channel=null,refreshTimer=null,editing=null;const statuses={booked:'已订',todo:'待订',hold:'Hold','':'无需预约'};const mapUrl=p=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p);const reviewUrl=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p);function safeUrl(s){try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}function external(s,label){let u=safeUrl(s);return u?`<a class="btn" href="${E(u)}" target="_blank" rel="noopener noreferrer">${E(label)} ↗</a>`:''}function status(s){return s?`<span class="pill ${s==='booked'?'good':s==='todo'?'wait':'hold'}">${E(statuses[s]||s)}</span>`:''}function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').style.display='none',3500)}function fmt(t){if(!t)return '';let [h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`}function heading(){return `<header class="hero"><div><div class="eyebrow">DEC 3–7 · 2026 · GIRLS' TRIP</div><h1>Vegas & Arizona <span style="font-size:23px">🌵</span></h1><div class="small">5 days · 2 travelers</div></div><div><button class="btn light" data-action="share">${preview?'☁ Connect':'↗ Share'}</button><div class="caption" style="margin-top:5px">${preview?'本机预览':`<span class="dot"></span> 云端共享`}</div></div></header>`}function nav(){return `<nav class="nav">${[['activity','🗓','行程'],['food','🍴','餐厅'],['ticket','🎟','票夹']].map(([k,i,n])=>`<button data-action="tab" data-val="${k}" class="${tab===k?'active':''}"><b>${i}</b>${n}</button>`).join('')}</nav><button class="add" data-action="add" aria-label="新增">＋</button>`}function linkedTicket(r){if(!r||r.kind!=='activity')return null;let p=r.payload;let alias={'NFR 牛仔竞技':'NFR','Alesso · OMNIA':'OMNIA · Alesso','Dream Racing 超跑':'Dream Racing','Paranormal 读心秀':'Paranormal','Taliesin West 建筑导览':'Taliesin West'};return items.find(x=>x.kind==='ticket'&&x.payload.date===p.date&&x.payload.title===(alias[p.title]||p.title))||null}function eventCard(r){const p={...r.payload,status:linkedTicket(r)?.payload.status||r.payload.status};return `<article class="card event"><div class="time">${E(fmt(p.time))}${p.end?`<div class="caption">– ${E(fmt(p.end))}</div>`:''}</div><div><div class="row between"><h3>${E(p.title)}</h3>${status(p.status)}</div>${p.optional?'<span class="caption">OPTIONAL</span>':''}${p.transport?`<div class="muted">${E(p.transport)}</div>`:''}${p.notes?`<div class="muted">${E(p.notes)}</div>`:''}<div class="actions">${p.place?external(mapUrl(p.place),'导航'):''}<button class="btn light" data-action="edit" data-id="${r.id}">编辑</button>${p.status&&p.status!=='hold'?`<button class="btn light" data-action="ticketfor" data-id="${r.id}">票据</button>`:''}</div></div></article>`}function foodCard(r){let p=r.payload;return `<article class="card food"><div class="row between"><h3>${E(p.title)}</h3>${p.rating?`<span class="pill">★ ${E(p.rating)} ${p.reviews?'· '+E(p.reviews):''}</span>`:''}</div><div class="muted">${E(p.notes)}</div><div class="muted">${E(p.transport)}</div><div class="actions">${p.place?external(reviewUrl(p.place),'Google 评价'):''}${p.place?external(mapUrl(p.place),'导航'):''}${external(p.url,'预约')}<button class="btn light" data-action="edit" data-id="${r.id}">编辑</button></div></article>`}function ticketCard(r){let p=r.payload;return `<article class="card" id="ticket-${r.id}"><div class="row between"><h3 class="ticket-title">${E(p.title)}</h3>${status(p.status)}</div><div class="small">${E(p.date?.slice(5)||'')} ${E(fmt(p.time))}${p.source?' · '+E(p.source):''}</div>${p.notes?`<div class="muted">${E(p.notes)}</div>`:''}<div class="actions">${external(p.url,'打开票据 / App')}${p.place?external(mapUrl(p.place),'导航'):''}<button class="btn" data-action="upload" data-id="${r.id}">＋ 附件</button><button class="btn light" data-action="edit" data-id="${r.id}">编辑</button></div>${(p.files||[]).map((f,i)=>`<div class="fileline"><span>📎 ${E(f.name)}</span><div class="row"><button class="btn" data-action="file" data-id="${r.id}" data-index="${i}">打开</button><button class="btn light" data-action="removefile" data-id="${r.id}" data-index="${i}" aria-label="移除附件">×</button></div></div>`).join('')}</article>`}function render(){let ds=D[activeDay];const current=items.filter(r=>r.kind===tab&&(tab==='ticket'||r.payload.date===ds));let body='';if(tab==='activity'){body=`<div class="section">DAY ${activeDay+1} · ${E(hotel[activeDay])}</div>`+current.sort((a,b)=>(a.payload.time||'99').localeCompare(b.payload.time||'99')).map(eventCard).join('')}else if(tab==='food'){for(let m of ['早餐','Brunch','午餐','晚餐','其他']){let list=current.filter(r=>(r.payload.meal||'其他')===m);if(list.length)body+=`<div class="section">${m}</div>`+list.map(foodCard).join('')}}else{const due=current.filter(x=>x.payload.status==='todo');body=`<div class="banner">${due.length} 项待预约 · ${current.filter(x=>x.payload.status==='booked').length} 项已订 · 附件仅对共享成员开放</div>`;for(let d of D){let list=current.filter(r=>r.payload.date===d).sort((a,b)=>(a.payload.time||'99').localeCompare(b.payload.time||'99'));if(list.length)body+=`<div class="section">${d.slice(5)}</div>`+list.map(ticketCard).join('')}}const emptyTripNotice=(!preview&&!items.length)
-  ? '<div class="card"><p>这个行程还没有内容。已有行程可以通过邀请链接打开。</p><button class="btn light" data-action="joinother">切换到已有行程</button></div>'
-  : '';
-$('app').innerHTML=heading()+emptyTripNotice+(preview?'<div class="notice">本机演示：没有云同步。连接 Supabase 后才能两人共享。</div>':'')+(tab!=='ticket'?`<div class="days">${D.map((d,i)=>`<button class="day ${i===activeDay?'active':''}" data-action="day" data-val="${i}"><span>${days[i]}</span><b>${d.slice(5).replace('-','/')}</b></button>`).join('')}</div>`:'')+`<div class="topbar"><h2 style="flex:1">${{activity:'今日行程',food:'顺路餐厅',ticket:'所有票据'}[tab]}</h2>${!preview?'<button class="btn light" data-action="refresh">↻ 同步</button>':''}</div>`+(body||'<div class="empty">暂无内容，点击右下角 ＋ 添加。</div>')+nav()}
-function modal(html){$('modalbody').innerHTML=html;if(!$('modal').open)$('modal').showModal()}function closeModal(){if($('modal').open)$('modal').close();editing=null}function select(name,label,values,val){return `<label>${label}<select name="${name}">${values.map(([k,n])=>`<option value="${E(k)}" ${val===k?'selected':''}>${E(n)}</option>`).join('')}</select></label>`}function field(name,label,value,type='text',required=false){return `<label>${label}<input name="${name}" type="${type}" value="${E(value)}" ${required?'required':''}></label>`}function edit(r,kind=tab){let p=r?{...r.payload,...(kind==='activity'&&linkedTicket(r)?{status:linkedTicket(r).payload.status}:{})}:{date:D[activeDay],status:kind==='ticket'?'todo':''};editing=r?.id||null;modal(`<div class="modal-head"><h2>${r?'编辑':'新增'}${{activity:'行程',food:'餐厅',ticket:'票据'}[kind]}</h2><button class="btn light" data-action="close">✕</button></div><form id="editor" data-kind="${kind}" class="fields">${field('title','名称',p.title,'text',true)}${select('date','日期',D.map((d,i)=>[d,`${d.slice(5)} ${days[i]}`]),p.date)}${kind==='food'?select('meal','餐别',['早餐','Brunch','午餐','晚餐','其他'].map(x=>[x,x]),p.meal||'午餐'):`<div class="cols">${field('time','开始时间',p.time,'time')}${kind==='activity'?field('end','结束时间',p.end,'time'):''}</div>${select('status','预约状态',Object.entries(statuses),p.status||'')}`}${field('place','地点 / 完整地址（Google Maps 导航）',p.place)}${kind==='activity'||kind==='food'?field('transport','交通 / 预计时间',p.transport):''}${kind==='food'?`<div class="cols">${field('rating','Google评分（手动）',p.rating)}${field('reviews','评论数（手动）',p.reviews)}</div>`:''}${kind==='ticket'?field('source','票据平台 / 邮件 / App',p.source):''}${kind!=='activity'?field('url',kind==='ticket'?'票据链接 / 官方App通用链接':'预约链接',p.url,'url'):''}<label>备注<textarea name="notes">${E(p.notes)}</textarea></label>${kind==='activity'?`<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="optional" style="width:auto" ${p.optional?'checked':''}>Optional / 有空再去</label>`:''}<div class="actions"><button type="submit" class="btn primary" style="flex:1">保存</button>${r?`<button type="button" class="btn danger" data-action="delete" data-id="${r.id}">删除</button>`:''}</div></form>`)}
+let client=null,space=null,items=[],activeDay=0,tab='activity',preview=false,channel=null,refreshTimer=null,editing=null;const statuses={booked:'已订',todo:'待订',hold:'Hold','':'无需预约'};const mapUrl=p=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p);const reviewUrl=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p);function safeUrl(s){try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}function external(s,label,style=''){let u=safeUrl(s);return u?`<a class="btn ${style}" href="${E(u)}" target="_blank" rel="noopener noreferrer">${E(label)}</a>`:''}function status(s){return s?`<span class="pill ${s==='booked'?'good':s==='todo'?'wait':'hold'}">${E(statuses[s]||s)}</span>`:''}function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').style.display='none',3500)}function fmt(t){if(!t)return '';let [h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`}function foodCard(r){let p=r.payload;return `<article class="card food"><div class="row between"><h3>${E(p.title)}</h3>${p.rating?`<span class="pill">★ ${E(p.rating)} ${p.reviews?'· '+E(p.reviews):''}</span>`:''}</div><div class="muted">${E(p.notes)}</div><div class="muted">${E(p.transport)}</div><div class="actions">${p.place?external(reviewUrl(p.place),'Google 评价'):''}${p.place?external(mapUrl(p.place),'导航'):''}${external(p.url,'预约')}<button class="btn light" data-action="edit" data-id="${r.id}">编辑</button></div></article>`}
+function heading() {
+  return `<header class="trip-header">
+    <div><p class="trip-dates">2026 年 12 月 3–7 日</p><h1>Vegas &amp; Arizona</h1></div>
+    <button class="btn secondary" data-action="share">${preview ? '连接' : '共享'}</button>
+  </header>`;
+}
+
+function nav() {
+  return `<nav class="views" aria-label="行程页面">${[['activity','行程'],['map','地图'],['food','餐厅']].map(([key,label]) =>
+    `<button data-action="tab" data-val="${key}" aria-pressed="${tab === key}">${label}</button>`).join('')}</nav>`;
+}
+
+const legacyTicketTitles = {
+  'NFR 牛仔竞技': 'NFR',
+  'Alesso · OMNIA': 'OMNIA · Alesso',
+  'Dream Racing 超跑': 'Dream Racing',
+  'Paranormal 读心秀': 'Paranormal',
+  'Taliesin West 建筑导览': 'Taliesin West'
+};
+
+function linkedTicket(activity) {
+  if (activity?.kind !== 'activity') return null;
+  const tickets = items.filter(row => row.kind === 'ticket');
+  return tickets.find(row => row.payload.activityId === activity.id) ??
+    tickets.find(row => !row.payload.activityId && row.payload.date === activity.payload.date &&
+      row.payload.title === (legacyTicketTitles[activity.payload.title] || activity.payload.title)) ?? null;
+}
+
+function ticketActions(ticket) {
+  const { files = [], url, source } = ticket.payload;
+  return `
+    ${files.map((file, index) => `<button class="btn ticket-button" data-action="file" data-id="${E(ticket.id)}" data-index="${index}">
+      ${files.length === 1 ? '打开门票' : '打开 ' + E(file.name)}
+    </button>`).join('')}
+    ${external(url, source ? '打开 ' + source : '打开票据链接', 'ticket-button')}
+    <button class="btn utility" data-action="manage-ticket" data-id="${E(ticket.id)}">管理票据</button>
+  `;
+}
+
+function eventCard(row) {
+  const p = row.payload;
+  const ticket = linkedTicket(row);
+  const state = ticket?.payload.status ?? p.status;
+  return `<article class="schedule-row" id="activity-${E(row.id)}">
+    <div class="time"><time>${E(p.time || '—')}</time>${p.end ? `<span>${E(p.end)}</span>` : ''}</div>
+    <div class="event-main">
+      <div class="event-heading"><h3>${E(p.title)}</h3>${status(state)}${p.optional ? '<span class="pill optional">可选</span>' : ''}</div>
+      ${p.place ? `<p class="event-place">${E(p.place)}</p>` : ''}
+      ${p.transport ? `<p class="muted">${E(p.transport)}</p>` : ''}
+      ${p.notes ? `<p class="muted">${E(p.notes)}</p>` : ''}
+      <div class="actions">
+        ${ticket ? ticketActions(ticket) : ''}
+        ${p.place ? external(mapUrl(p.place), '导航') : ''}
+        <button class="btn utility" data-action="edit" data-id="${E(row.id)}">编辑</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function extraTicket(row) {
+  return `<article class="card"><div class="event-heading"><h3>${E(row.payload.title)}</h3>${status(row.payload.status)}</div>
+    ${row.payload.notes ? `<p class="muted">${E(row.payload.notes)}</p>` : ''}
+    <div class="actions">${ticketActions(row)}</div></article>`;
+}
+
+function orderedActivities() {
+  return items.filter(row => row.kind === 'activity' && row.payload.date === D[activeDay])
+    .sort((a,b) => (a.payload.time || '99').localeCompare(b.payload.time || '99'));
+}
+
+function dayButtons() {
+  const weekdays = ['周四','周五','周六','周日','周一'];
+  return `<div class="days" aria-label="选择日期">${D.map((date,index) =>
+    `<button class="day" data-action="day" data-val="${index}" aria-pressed="${index === activeDay}"><span>${weekdays[index]}</span><b>${date.slice(5).replace('-', '/')}</b></button>`).join('')}</div>`;
+}
+
+function coordinateInput(point) {
+  return field('coordinates','地图坐标（纬度, 经度，可选）',point?.join(', '));
+}
+
+function coordinatesFor(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const parts = value.trim().split(/[,，]/).map(part => part.trim());
+  const point = parts.map(Number);
+  if (parts.length !== 2 || parts.some(part => !part) || point.some(n => !Number.isFinite(n)) ||
+      Math.abs(point[0]) > 85.0511 || Math.abs(point[1]) > 180) {
+    throw Error('坐标格式为「纬度, 经度」，例如 36.12, -115.17');
+  }
+  return point;
+}
+
+function manageTicket(row) {
+  const files = row.payload.files || [];
+  modal(`<div class="modal-head"><h2>${E(row.payload.title)}的票据</h2><button class="btn utility" data-action="close">关闭</button></div>
+    ${row.payload.notes ? `<p class="muted">${E(row.payload.notes)}</p>` : ''}
+    <div class="actions">
+      <button class="btn primary" data-action="upload" data-id="${E(row.id)}">上传附件</button>
+      <button class="btn secondary" data-action="edit" data-id="${E(row.id)}">编辑票据</button>
+    </div>
+    ${files.map((file,index) => `<div class="fileline"><span>${E(file.name)}</span>
+      <button class="btn utility" data-action="removefile" data-id="${E(row.id)}" data-index="${index}">移除</button></div>`).join('')}`);
+}
+
+let tripMap = null;
+let tripBounds = [];
+let mapMarkerFor = new Map();
+let mapViewKey = '';
+
+function validPoint(row) {
+  const p = row.payload.coordinates;
+  return Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) &&
+    Math.abs(p[0]) <= 85.0511 && Math.abs(p[1]) <= 180 ? p : null;
+}
+
+function distanceKm(a,b) {
+  const rad = degrees => degrees * Math.PI / 180;
+  const h = Math.sin(rad(b[0]-a[0])/2)**2 +
+    Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1]-a[1])/2)**2;
+  return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1,h)));
+}
+
+function routeStops(rows) {
+  const pins = new Map();
+  let previous = null;
+  return rows.map(row => {
+    const point = validPoint(row);
+    const hold = row.payload.status === 'hold';
+    if (!point) {
+      if (!hold) previous = null;
+      return {row,point,hold};
+    }
+    const key = point.join(',');
+    if (!pins.has(key)) pins.set(key, {point, number:pins.size+1, rows:[]});
+    const pin = pins.get(key);
+    pin.rows.push({row,hold});
+    const km = !hold && previous ? distanceKm(previous,point) : null;
+    if (!hold) previous = point;
+    return {row,point,pin,hold,km};
+  });
+}
+
+function distanceLabel(km) {
+  if (km == null) return '';
+  if (km < 0.05) return '同一地点';
+  return `距上一站约 ${km < 1 ? Math.round(km*1000) + ' 米' : km.toFixed(km < 10 ? 1 : 0) + ' 公里'}`;
+}
+
+function mapContent(stops) {
+  return `<div id="daily-map" aria-label="当天行程地图"></div>
+    <p class="map-help">按行程顺序连线 · 距离为直线估算</p>
+    <ol class="stop-list">${stops.map(({row,pin,hold,km}) => `<li class="${hold ? 'on-hold' : ''}">
+      <button class="stop-button" data-action="${pin ? 'show-pin' : 'edit'}" data-id="${E(row.id)}">
+        <span class="stop-number">${pin?.number ?? '–'}</span><span><strong>${E(row.payload.title)}</strong>
+        <small>${[row.payload.time, hold ? '暂缓' : '', pin ? distanceLabel(km) : '未标注位置，点此编辑'].filter(Boolean).map(E).join(' · ')}</small></span>
+      </button>
+      ${row.payload.place ? external(mapUrl(row.payload.place),'导航') : ''}
+    </li>`).join('')}</ol>`;
+}
+
+function clearMap() {
+  tripMap?.remove();
+  tripMap = null;
+  tripBounds = [];
+  mapMarkerFor.clear();
+}
+
+function drawMap(stops) {
+  const el = $('daily-map');
+  const pins = [...new Set(stops.map(stop => stop.pin).filter(Boolean))];
+  if (!pins.length || !window.L) {
+    el.innerHTML = `<p class="map-empty">${pins.length ? '地图暂时无法加载，站点和距离仍可在下方查看。' : '当天还没有标注地点。'}</p>`;
+    return;
+  }
+  const L = window.L;
+  tripMap = L.map(el,{scrollWheelZoom:false});
+  tripMap.attributionControl.setPrefix(false);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  }).addTo(tripMap);
+  L.control.scale({imperial:false}).addTo(tripMap);
+  let section = [];
+  for (const stop of stops.filter(stop => !stop.hold)) {
+    if (stop.point) section.push(stop.point);
+    else {
+      if (section.length > 1) L.polyline(section,{color:'#164eaa',weight:3,dashArray:'6 6'}).addTo(tripMap);
+      section = [];
+    }
+  }
+  if (section.length > 1) L.polyline(section,{color:'#164eaa',weight:3,dashArray:'6 6'}).addTo(tripMap);
+  for (const pin of pins) {
+    const held = pin.rows.every(stop => stop.hold);
+    const marker = L.marker(pin.point,{
+      title:pin.rows.map(({row}) => row.payload.title).join(' / '),
+      icon:L.divIcon({className:`map-pin${held?' hold-pin':''}`,html:String(pin.number),iconSize:[30,30],iconAnchor:[15,15]})
+    }).addTo(tripMap);
+    const content = document.createElement('div');
+    for (const {row} of pin.rows) {
+      const line = document.createElement('p');
+      line.textContent = [row.payload.time, row.payload.title].filter(Boolean).join(' · ');
+      content.append(line);
+      mapMarkerFor.set(row.id,marker);
+    }
+    marker.bindPopup(content);
+  }
+  tripBounds = pins.map(pin => pin.point);
+  showWholeDay();
+}
+
+function showWholeDay() {
+  if (!tripMap || !tripBounds.length) return;
+  tripMap.closePopup();
+  tripMap.fitBounds(tripBounds,{paddingTopLeft:[47,53],paddingBottomRight:[32,32],maxZoom:15});
+}
+
+function focusPin(id) {
+  const marker = mapMarkerFor.get(id);
+  if (!marker) return;
+  tripMap.setView(marker.getLatLng(),Math.max(14,tripMap.getZoom()),{animate:false});
+  marker.openPopup();
+  $('daily-map').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function render() {
+  const activities = orderedActivities();
+  const stops = tab === 'map' ? routeStops(activities) : [];
+  const key = tab === 'map' ? JSON.stringify([activeDay,activities.map(({id,payload:p}) =>
+    [id,p.title,p.time,p.place,p.status,p.coordinates])]) : '';
+  if (key && key === mapViewKey && $('daily-map')) return;
+  clearMap();
+  mapViewKey = key;
+
+  let content;
+  if (tab === 'map') {
+    content = mapContent(stops);
+  } else if (tab === 'food') {
+    const meals = items.filter(r => r.kind === 'food' && r.payload.date === D[activeDay]);
+    content = ['早餐','Brunch','午餐','晚餐','其他'].map(meal => {
+      const rows = meals.filter(r => (r.payload.meal || '其他') === meal);
+      return rows.length ? `<section><h3 class="section">${meal}</h3>${rows.map(foodCard).join('')}</section>` : '';
+    }).join('') || '<p class="empty">当天还没有餐厅。</p>';
+  } else {
+    const used = new Set(items.filter(r => r.kind === 'activity').map(r => linkedTicket(r)?.id).filter(Boolean));
+    const extra = items.filter(r => r.kind === 'ticket' && r.payload.date === D[activeDay] && !used.has(r.id));
+    content = activities.map(eventCard).join('') || '<p class="empty">当天还没有安排。</p>';
+    if (extra.length) content += `<section class="extra-tickets"><h3 class="section">其他票据</h3>${extra.map(extraTicket).join('')}</section>`;
+  }
+
+  const title = {activity:'当天行程',map:'当天地图',food:'当天餐厅'}[tab];
+  $('app').innerHTML = heading() + nav() + dayButtons() +
+    (!preview && !items.length ? '<div class="card"><p>这个行程还没有内容。</p><button class="btn secondary" data-action="joinother">切换到已有行程</button></div>' : '') +
+    `<section class="day-content"><div class="topbar"><h2>${title}</h2>
+      ${tab === 'map'
+        ? (stops.some(stop => stop.pin) && window.L ? '<button class="btn secondary" data-action="fit-map">查看全天</button>' : '')
+        : `<button class="btn secondary" data-action="add">${tab === 'food' ? '添加餐厅' : '添加行程'}</button>`}</div>${content}</section>`;
+  if (tab === 'map') drawMap(stops);
+}
+
+function modal(html){$('modalbody').innerHTML=html;if(!$('modal').open)$('modal').showModal()}function closeModal(){if($('modal').open)$('modal').close();editing=null}function select(name,label,values,val){return `<label>${label}<select name="${name}">${values.map(([k,n])=>`<option value="${E(k)}" ${val===k?'selected':''}>${E(n)}</option>`).join('')}</select></label>`}function field(name,label,value,type='text',required=false){return `<label>${label}<input name="${name}" type="${type}" value="${E(value)}" ${required?'required':''}></label>`}function edit(r,kind=tab){let p=r?{...r.payload,...(kind==='activity'&&linkedTicket(r)?{status:linkedTicket(r).payload.status}:{})}:{date:D[activeDay],status:kind==='ticket'?'todo':''};editing=r?.id||null;modal(`<div class="modal-head"><h2>${r?'编辑':'新增'}${{activity:'行程',food:'餐厅',ticket:'票据'}[kind]}</h2><button class="btn light" data-action="close">✕</button></div><form id="editor" data-kind="${kind}" class="fields">${field('title','名称',p.title,'text',true)}${select('date','日期',D.map((d,i)=>[d,`${d.slice(5)} ${days[i]}`]),p.date)}${kind==='food'?select('meal','餐别',['早餐','Brunch','午餐','晚餐','其他'].map(x=>[x,x]),p.meal||'午餐'):`<div class="cols">${field('time','开始时间',p.time,'time')}${kind==='activity'?field('end','结束时间',p.end,'time'):''}</div>${select('status','预约状态',Object.entries(statuses),p.status||'')}`}${field('place','地点 / 完整地址（Google Maps 导航）',p.place)}${kind==='activity'?coordinateInput(p.coordinates):''}${kind==='activity'||kind==='food'?field('transport','交通 / 预计时间',p.transport):''}${kind==='food'?`<div class="cols">${field('rating','Google评分（手动）',p.rating)}${field('reviews','评论数（手动）',p.reviews)}</div>`:''}${kind==='ticket'?field('source','票据平台 / 邮件 / App',p.source):''}${kind!=='activity'?field('url',kind==='ticket'?'票据链接 / 官方App通用链接':'预约链接',p.url,'url'):''}<label>备注<textarea name="notes">${E(p.notes)}</textarea></label>${kind==='activity'?`<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="optional" style="width:auto" ${p.optional?'checked':''}>有空再去</label>`:''}<div class="actions"><button type="submit" class="btn primary" style="flex:1">保存</button>${r&&kind==='activity'&&!linkedTicket(r)?`<button type="button" class="btn secondary" data-action="ticketfor" data-id="${E(r.id)}">添加票据</button>`:''}${r?`<button type="button" class="btn danger" data-action="delete" data-id="${r.id}">删除</button>`:''}</div></form>`)}
 function localSave(){localStorage.setItem('vegas-preview-items',JSON.stringify(items))}async function load(){if(preview){render();return}const {data,error}=await client.from('trip_items').select('*').eq('trip_id',space.id);if(error)throw error;items=data;render()}async function put(kind,p,id){let old=items.find(r=>r.id===id);if(preview){if(old)old.payload=p;else items.push({id:crypto.randomUUID(),kind,payload:p});localSave();render();return}const req=id?client.from('trip_items').update({payload:p,updated_at:new Date().toISOString()}).eq('id',id).eq('trip_id',space.id):client.from('trip_items').insert({trip_id:space.id,kind,payload:p});const {error}=await req;if(error)throw error;await load()}async function remove(r){if(preview){items=items.filter(x=>x.id!==r.id);localSave();render();return}const {error}=await client.from('trip_items').delete().eq('id',r.id).eq('trip_id',space.id);if(error)throw error;for(let f of r.payload.files||[])await client.storage.from('trip-tickets').remove([f.path]);await load()}
 function invitation(){return new URLSearchParams(location.hash.slice(1)).get('invite')||new URLSearchParams(location.search).get('invite')}
 function inviteCode(value) {
@@ -33,7 +363,7 @@ function inviteForm(id, createButton = '') {
 function setup() {
   clearInterval(refreshTimer);
   $('app').innerHTML = `<div class="setup"><div class="eyebrow">TRIP TOGETHER</div>
-    <h1>Vegas & Arizona 🌵</h1><div class="card"><h2>打开已有行程</h2>
+    <h1>Vegas &amp; Arizona</h1><div class="card"><h2>打开已有行程</h2>
     <p>打开旅伴发来的邀请链接，或在这里粘贴链接或代码。</p>
     ${inviteForm('connect','<button class="btn light" type="submit" value="create" formnovalidate>创建空白行程</button>')}
   </div></div>`;
@@ -46,14 +376,33 @@ async function enter(url,key,invite,storedId){if(!/^https:\/\//.test(url)||!key)
 function showShare(){if(preview){setup();return}let u=new URL(location.href);u.search='';u.hash=new URLSearchParams({invite:space.invite}).toString();modal(`<div class="modal-head"><h2>邀请旅伴</h2><button class="btn light" data-action="close">✕</button></div><p>把链接发给朋友；她打开后就可以加入并编辑同一份行程。拥有邀请链接的人可以加入，请勿公开分享。</p><div class="fields"><label>邀请链接<input id="shareLink" readonly value="${E(u.href)}"></label><label>邀请代码<input readonly value="${E(space.invite)}"></label><button class="btn primary" data-action="copyshare">复制链接</button></div><p class="small">清除浏览器数据后可通过邀请链接重新加入。</p>`)}
 async function openFile(r,i){if(preview){toast('附件共享需要连接云端');return}let f=r.payload.files[i];let win=window.open('about:blank','_blank');if(win)win.opener=null;const {data,error}=await client.storage.from('trip-tickets').createSignedUrl(f.path,300);if(error){win?.close();throw error}if(win)win.location.href=data.signedUrl;else modal(`<h2>${E(f.name)}</h2>${f.type?.startsWith('image/')?`<img class="preview" src="${E(data.signedUrl)}">`:''}${external(data.signedUrl,'打开附件')}<button class="btn light" data-action="close">关闭</button>`)}
 async function upload(r){if(preview){toast('附件需连接云端后才能共享');return}modal(`<div class="modal-head"><h2>添加票据附件</h2><button class="btn light" data-action="close">✕</button></div><form id="uploadform" data-id="${r.id}" class="fields"><label>选择截图、照片或 PDF（最多15 MB）<input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf" required></label><button class="btn primary" type="submit">上传并共享</button></form>`)}
-function idFor(r){return items.find(x=>x.id===r)}document.addEventListener('click',async ev=>{let b=ev.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,r=idFor(b.dataset.id),i=Number(b.dataset.index);try{if(a==='day'){activeDay=+b.dataset.val;render()}else if(a==='tab'){tab=b.dataset.val;render()}else if(a==='add')edit(null);else if(a==='edit')edit(r,r.kind);else if(a==='close')closeModal();else if(a==='refresh'){await load();toast('已同步')}else if(a==='share')showShare();else if(a==='joinother')joinOtherTrip();else if(a==='copyshare'){await navigator.clipboard.writeText($('shareLink').value);toast('邀请链接已复制')}else if(a==='preview'){preview=true;let saved=localStorage.getItem('vegas-preview-items');items=saved?JSON.parse(saved):seed.map(r=>({...r,id:crypto.randomUUID()}));render()}else if(a==='delete'&&confirm('删除这条记录？两位旅伴都会看到变化。')){await remove(r);closeModal();toast('已删除')}else if(a==='ticketfor'){let t=linkedTicket(r);tab='ticket';render();if(t){$('ticket-'+t.id)?.scrollIntoView({block:'center',behavior:'smooth'})}else{edit(null,'ticket');let f=$('editor');for(let k of ['title','date','time','place','status'])f.elements.namedItem(k).value=r.payload[k]||''}}else if(a==='upload')await upload(r);else if(a==='file')await openFile(r,i);else if(a==='removefile'&&confirm('移除这个附件？')){let f=r.payload.files[i];let p={...r.payload,files:r.payload.files.filter((_,j)=>j!==i)};await put('ticket',p,r.id);await client.storage.from('trip-tickets').remove([f.path]);toast('已移除')}}catch(e){toast(e.message||String(e))}});
+function idFor(r){return items.find(x=>x.id===r)}document.addEventListener('click',async ev=>{let b=ev.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,r=idFor(b.dataset.id),i=Number(b.dataset.index);try{if(a==='day'){activeDay=+b.dataset.val;render()}else if(a==='tab'){tab=b.dataset.val;render()}else if(a==='add')edit(null);else if(a==='edit')edit(r,r.kind);else if(a==='close')closeModal();else if(a==='refresh'){await load();toast('已同步')}else if(a==='share')showShare();else if(a==='joinother')joinOtherTrip();else if(a==='copyshare'){await navigator.clipboard.writeText($('shareLink').value);toast('邀请链接已复制')}else if(a==='preview'){preview=true;let saved=localStorage.getItem('vegas-preview-items');items=saved?JSON.parse(saved):seed.map(r=>({...r,id:crypto.randomUUID()}));render()}else if(a==='delete'&&confirm('删除这条记录？两位旅伴都会看到变化。')){await remove(r);closeModal();toast('已删除')}else if(a==='ticketfor'){
+  edit(null,'ticket');
+  const form = $('editor');
+  form.dataset.activityId = r.id;
+  for (const key of ['title','date','time','place','status']) {
+    form.elements.namedItem(key).value = r.payload[key] || '';
+  }
+}else if(a==='manage-ticket')manageTicket(r);
+else if(a==='show-pin')focusPin(b.dataset.id);
+else if(a==='fit-map')showWholeDay();
+else if(a==='upload')await upload(r);else if(a==='file')await openFile(r,i);else if(a==='removefile'&&confirm('移除这个附件？')){let f=r.payload.files[i];let p={...r.payload,files:r.payload.files.filter((_,j)=>j!==i)};await put('ticket',p,r.id);await client.storage.from('trip-tickets').remove([f.path]);manageTicket(idFor(r.id));toast('已移除')}}catch(e){toast(e.message||String(e))}});
 document.addEventListener('submit',async ev=>{let f=ev.target;if(!['editor','connect','join-other','uploadform'].includes(f.id))return;ev.preventDefault();let btn=f.querySelector('[type=submit]');if(btn)btn.disabled=true;try{let x=Object.fromEntries(new FormData(f));if(f.id==='join-other'){
   location.hash = new URLSearchParams({invite:inviteCode(x.invite)}).toString();
 }else if(f.id==='connect'){
   const code = ev.submitter?.value === 'create' ? null : inviteCode(x.invite);
   await enter(window.TRIP_CONFIG.url,window.TRIP_CONFIG.key,code);
   toast('已连接共享旅行');
-}else if(f.id==='editor'){let r=idFor(editing);let p={...r?.payload,...x,optional:x.optional==='on'};if(f.dataset.kind==='ticket')p.files=r?.payload.files||[];if(p.url&&!safeUrl(p.url))throw Error('链接需使用 http 或 https');let linked=f.dataset.kind==='activity'?linkedTicket(r):null;await put(f.dataset.kind,p,editing);if(linked&&linked.payload.status!==p.status)await put('ticket',{...linked.payload,status:p.status},linked.id);closeModal();toast(preview?'已保存到本机':'已保存并同步')}else{let r=idFor(f.dataset.id),file=x.file;if(!file||file.size>15728640)throw Error('文件必须小于15 MB');let path=`${space.id}/${crypto.randomUUID()}/${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')||'ticket'}`;let {error}=await client.storage.from('trip-tickets').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;try{let latest=await client.from('trip_items').select('payload').eq('id',r.id).single();if(latest.error)throw latest.error;await put('ticket',{...latest.data.payload,files:[...(latest.data.payload.files||[]),{name:file.name,path,type:file.type}]},r.id)}catch(e){await client.storage.from('trip-tickets').remove([path]);throw e}closeModal();toast('附件已共享')}}catch(e){toast(e.message||String(e))}finally{if(btn)btn.disabled=false}});
+}else if(f.id==='editor'){let r=idFor(editing);let p={...r?.payload,...x,optional:x.optional==='on'};if(f.dataset.kind==='ticket'){
+  p.files=r?.payload.files||[];
+  if(f.dataset.activityId)p.activityId=f.dataset.activityId;
+}
+if(f.dataset.kind==='activity'){
+  const point=coordinatesFor(x.coordinates);
+  const unchangedPoint=r?.payload.coordinates?.join(', ')===x.coordinates.trim();
+  if(point && !(unchangedPoint && p.place!==r.payload.place))p.coordinates=point;
+  else delete p.coordinates;
+}if(p.url&&!safeUrl(p.url))throw Error('链接需使用 http 或 https');let linked=f.dataset.kind==='activity'?linkedTicket(r):null;await put(f.dataset.kind,p,editing);if(linked&&linked.payload.status!==p.status)await put('ticket',{...linked.payload,status:p.status},linked.id);closeModal();toast(preview?'已保存到本机':'已保存并同步')}else{let r=idFor(f.dataset.id),file=x.file;if(!file||file.size>15728640)throw Error('文件必须小于15 MB');let path=`${space.id}/${crypto.randomUUID()}/${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')||'ticket'}`;let {error}=await client.storage.from('trip-tickets').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;try{let latest=await client.from('trip_items').select('payload').eq('id',r.id).single();if(latest.error)throw latest.error;await put('ticket',{...latest.data.payload,files:[...(latest.data.payload.files||[]),{name:file.name,path,type:file.type}]},r.id)}catch(e){await client.storage.from('trip-tickets').remove([path]);throw e}closeModal();toast('附件已共享')}}catch(e){toast(e.message||String(e))}finally{if(btn)btn.disabled=false}});
 window.addEventListener('hashchange',()=>{if(invitation())location.reload()});
 (async()=>{try{let c=JSON.parse(localStorage.getItem('vegas-cloud')||'null'),inv=invitation();let conf=window.TRIP_CONFIG;if(inv&&conf?.url&&conf?.key){await enter(conf.url,conf.key,inv);return}if(c&&(!inv||c.url)){await enter(conf.url,conf.key,inv,c.id);return}setup()}catch(e){setup();toast(e.message||String(e))}})();
 </script></body></html>
