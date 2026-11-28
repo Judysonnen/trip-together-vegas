@@ -76,6 +76,8 @@ h3{font-size:1.05rem;margin:0;font-weight:690;overflow-wrap:anywhere}
 .event-location:hover .location-action{text-decoration:underline}
 .location-action{flex:none;color:var(--blue);font-weight:650;font-size:.875rem}
 .event-location + .muted{margin-top:-1px}
+.shortcut-steps{padding-inline-start:1.5em;margin:12px 0;line-height:1.55}
+.shortcut-steps li+li{margin-top:5px}
 </style></head><body><main class="shell" id="app"></main><dialog id="modal" class="modal"><div class="modal-body" id="modalbody"></div></dialog><div id="toast" class="toast" role="status"></div><script>
 const $=id=>document.getElementById(id);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const E=escapeHtml;const D=['2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07'];const days=['Thu','Fri','Sat','Sun','Mon'];const hotel=['Las Vegas','Las Vegas','Las Vegas','Arizona','Arizona'];
 const seed=[];
@@ -109,15 +111,37 @@ function linkedTicket(activity) {
 }
 
 const mobilePassProviders = new Map([
-  ['ticketmaster', {name:'Ticketmaster', steps:'在 App 里点 My Tickets，找到这场演出。', appStore:'https://apps.apple.com/us/app/ticketmaster-buy-sell-tickets/id500003565'}],
-  ['axs mobile id', {name:'AXS', steps:'在 App 的 My Events 选择这场活动，出示动态票码。', appStore:'https://apps.apple.com/us/app/axs-tickets/id679805463'}],
-  ['tao group rewards', {name:'Tao Group Rewards', steps:'在 App 内查看这场活动的入场凭证。', appStore:'https://apps.apple.com/us/app/tao-group-hospitality-rewards/id1537602625'}],
-  ['alaska hawaiian', {name:'Alaska Hawaiian', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/alaska-hawaiian/id356143077'}],
-  ['fly delta', {name:'Fly Delta', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/fly-delta/id388491656'}]
+  ['ticketmaster', {name:'Ticketmaster', shortcut:'Trip Together Ticketmaster', steps:'在 App 里点 My Tickets，找到这场演出。', appStore:'https://apps.apple.com/us/app/ticketmaster-buy-sell-tickets/id500003565'}],
+  ['axs mobile id', {name:'AXS', shortcut:'Trip Together AXS', steps:'在 App 的 My Events 选择这场活动，出示动态票码。', appStore:'https://apps.apple.com/us/app/axs-tickets/id679805463'}],
+  ['tao group rewards', {name:'Tao Group Rewards', shortcut:'Trip Together Tao Rewards', steps:'在 App 内查看这场活动的入场凭证。', appStore:'https://apps.apple.com/us/app/tao-group-hospitality-rewards/id1537602625'}],
+  ['alaska hawaiian', {name:'Alaska Hawaiian', shortcut:'Trip Together Alaska', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/alaska-hawaiian/id356143077'}],
+  ['fly delta', {name:'Fly Delta', shortcut:'Trip Together Delta', steps:'在 App 内打开这段行程，查看登机牌。', appStore:'https://apps.apple.com/us/app/fly-delta/id388491656'}]
 ]);
 
 function mobilePassProvider(ticket) {
   return mobilePassProviders.get(ticket.payload.source?.trim().toLowerCase());
+}
+
+function shortcutKey(provider) {
+  return 'trip-together:shortcut:' + provider.shortcut;
+}
+
+function hasShortcut(provider) {
+  return localStorage.getItem(shortcutKey(provider)) === 'ready';
+}
+
+function openAppLink(provider) {
+  const url = 'shortcuts://run-shortcut?name=' + encodeURIComponent(provider.shortcut);
+  return `<a class="btn ticket-button" href="${E(url)}">打开 ${E(provider.name)}</a>`;
+}
+
+function setShortcut(ticket, enabled) {
+  const provider = mobilePassProvider(ticket);
+  if (!provider) return;
+  if (enabled) localStorage.setItem(shortcutKey(provider), 'ready');
+  else localStorage.removeItem(shortcutKey(provider));
+  render();
+  showTicketAccess(ticket);
 }
 
 function ticketAction(ticket) {
@@ -129,8 +153,10 @@ function ticketAction(ticket) {
   if (files.length > 1) {
     return `<button class="btn ticket-button" data-action="ticket-access" data-id="${id}">查看门票</button>`;
   }
-  if (mobilePassProvider(ticket)) {
-    return `<button class="btn ticket-button" data-action="ticket-access" data-id="${id}">取票说明</button>`;
+  const provider = mobilePassProvider(ticket);
+  if (provider) {
+    return hasShortcut(provider) ? openAppLink(provider) :
+      `<button class="btn ticket-button" data-action="ticket-access" data-id="${id}">设置 App 直达</button>`;
   }
   return external(url, status === 'todo' ? '预订信息' : '票据网页', 'ticket-button');
 }
@@ -215,21 +241,39 @@ function showRowMenu(row) {
       ${ticket
         ? `<button data-action="manage-ticket" data-id="${E(ticket.id)}">管理票据</button>`
         : `<button data-action="ticketfor" data-id="${E(row.id)}">添加票据</button>`}
+      ${ticket && mobilePassProvider(ticket) ? `<button data-action="ticket-access" data-id="${E(ticket.id)}">iPhone 直达设置</button>` : ''}
     </div>`);
 }
 
 function showTicketAccess(ticket) {
   const {files = [], url} = ticket.payload;
   const provider = mobilePassProvider(ticket);
-  const title = files.length ? '门票' : '取票说明';
+  const title = files.length ? '门票' : 'iPhone App 直达';
   modal(`<div class="modal-head"><h2>${title}</h2><button class="btn utility" data-action="close">关闭</button></div>
     <p class="pass-title">${E(ticket.payload.title)}</p>
     ${files.length ? `<div class="option-list">${files.map((file,index) =>
       `<button data-action="file" data-id="${E(ticket.id)}" data-index="${index}">${E(file.name)}</button>`).join('')}</div>` : ''}
-    ${provider ? `<p class="pass-app">${E(provider.name)}</p><p>${E(provider.steps)}</p>
-      <div class="actions">${external(provider.appStore,'前往 App Store','primary')}${external(url,'官方网页','secondary')}</div>
-      <p class="small">iPhone 已安装时，可在 App Store 里点「打开」。</p>` : ''}
+    ${provider ? shortcutSetup(ticket, provider, url) : ''}
   `);
+}
+
+function shortcutSetup(ticket, provider, url) {
+  const id = E(ticket.id);
+  const name = provider.shortcut + '.shortcut';
+  const file = './shortcuts/' + encodeURIComponent(name);
+  const ready = hasShortcut(provider);
+  return `<p class="pass-app">${E(provider.name)}</p><p>${E(provider.steps)}</p>
+    ${ready ? `<div class="actions">${openAppLink(provider)}
+      <button class="btn utility" data-action="disable-shortcut" data-id="${id}">重新设置</button></div>`
+    : `<ol class="shortcut-steps">
+      <li>在 iPhone 上下载，打开下载的文件，然后点「添加快捷指令」。</li>
+      <li>回到这里点「我已添加」。请保留快捷指令名称 <strong>${E(provider.shortcut)}</strong>。</li>
+    </ol><div class="actions">
+      <a class="btn primary" href="${E(file)}" download="${E(name)}">下载快捷指令</a>
+      <button class="btn secondary" data-action="enable-shortcut" data-id="${id}">我已添加</button>
+    </div>`}
+    <p class="small">快捷指令会打开已安装的 App。首次运行时，iPhone 可能会询问是否允许打开。</p>
+    <div class="actions">${external(url,'官方网页','utility')}${external(provider.appStore,'下载 App','utility')}</div>`;
 }
 
 let tripMap = null;
@@ -436,6 +480,8 @@ function idFor(r){return items.find(x=>x.id===r)}document.addEventListener('clic
 }else if(a==='manage-ticket')manageTicket(r);
 else if(a==='row-menu')showRowMenu(r);
 else if(a==='ticket-access')showTicketAccess(r);
+else if(a==='enable-shortcut')setShortcut(r,true);
+else if(a==='disable-shortcut')setShortcut(r,false);
 else if(a==='show-pin')focusPin(b.dataset.id);
 else if(a==='fit-map')showWholeDay();
 else if(a==='upload')await upload(r);else if(a==='file')await openFile(r,i);else if(a==='removefile'&&confirm('移除这个附件？')){let f=r.payload.files[i];let p={...r.payload,files:r.payload.files.filter((_,j)=>j!==i)};await put('ticket',p,r.id);await client.storage.from('trip-tickets').remove([f.path]);manageTicket(idFor(r.id));toast('已移除')}}catch(e){toast(e.message||String(e))}});
